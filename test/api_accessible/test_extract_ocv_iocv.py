@@ -22,12 +22,12 @@ def base_args():
     }
 
 
-class Test_extract_ocv_iocv_min_pause_lenght:
-    """Placeholder failing test for variable 'min_pause_lenght' of 'extract_ocv_iocv'."""
+class Test_extract_ocv_iocv_min_pause_length:
+    """Placeholder failing test for variable 'min_pause_length' of 'extract_ocv_iocv'."""
 
     @pytest.mark.skip(reason="Placeholder test")
     def test_placeholder(self):
-        raise NotImplementedError("Test not implemented for variable: min_pause_lenght of extract_ocv_iocv")
+        raise NotImplementedError("Test not implemented for variable: min_pause_length of extract_ocv_iocv")
 
 
 class Test_extract_ocv_iocv_min_loops:

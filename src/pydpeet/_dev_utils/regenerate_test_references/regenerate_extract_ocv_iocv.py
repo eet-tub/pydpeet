@@ -15,7 +15,7 @@ df_neware = pd.read_parquet(_RES_DIR / "neware_8_0_0_516-Cal_Ageing_Checkup3.par
 df_neware_primitives = pd.read_parquet(_RES_DIR / "neware_8_0_0_516-Cal_Ageing_Checkup3_primitives.parquet")
 
 result = extract_ocv_iocv(
-    min_pause_lenght=120.0,
+    min_pause_length=120.0,
     min_loops=70.0,
     visualize=False,
     df_primitives=df_neware_primitives,
