@@ -265,7 +265,7 @@ class Mocks:
         df_primitives_expected = DF_PRIMITIVES_CORRECTION_EXPECTED.copy()
 
     class Mock_extract_ocv_iocv:
-        min_pause_lenght = 120.0
+        min_pause_length = 120.0
         min_loops = 70.0
         visualize = False
         df = DF_NEWARE.copy()

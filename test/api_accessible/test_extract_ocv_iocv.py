@@ -13,7 +13,7 @@ from src.pydpeet import extract_ocv_iocv
 def base_args():
     """Provides a fresh dictionary of default arguments for every test."""
     return {
-        "min_pause_lenght": Mocks.Mock_extract_ocv_iocv.min_pause_lenght,
+        "min_pause_length": Mocks.Mock_extract_ocv_iocv.min_pause_length,
         "min_loops": Mocks.Mock_extract_ocv_iocv.min_loops,
         "visualize": Mocks.Mock_extract_ocv_iocv.visualize,
         "df_primitives": Mocks.Mock_extract_ocv_iocv.df_primitives.copy(),
