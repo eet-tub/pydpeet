@@ -13,7 +13,7 @@ from src.pydpeet import extract_ocv_iocv
 def base_args():
     """Provides a fresh dictionary of default arguments for every test."""
     return {
-        "min_pause_lenght": Mocks.Mock_extract_ocv_iocv.min_pause_lenght,
+        "min_pause_length": Mocks.Mock_extract_ocv_iocv.min_pause_length,
         "min_loops": Mocks.Mock_extract_ocv_iocv.min_loops,
         "visualize": Mocks.Mock_extract_ocv_iocv.visualize,
         "df_primitives": Mocks.Mock_extract_ocv_iocv.df_primitives.copy(),
@@ -22,12 +22,12 @@ def base_args():
     }
 
 
-class Test_extract_ocv_iocv_min_pause_lenght:
-    """Placeholder failing test for variable 'min_pause_lenght' of 'extract_ocv_iocv'."""
+class Test_extract_ocv_iocv_min_pause_length:
+    """Placeholder failing test for variable 'min_pause_length' of 'extract_ocv_iocv'."""
 
     @pytest.mark.skip(reason="Placeholder test")
     def test_placeholder(self):
-        raise NotImplementedError("Test not implemented for variable: min_pause_lenght of extract_ocv_iocv")
+        raise NotImplementedError("Test not implemented for variable: min_pause_length of extract_ocv_iocv")
 
 
 class Test_extract_ocv_iocv_min_loops:
