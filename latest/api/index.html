@@ -419,6 +419,7 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.extract_instructions.html">pydpeet.extract_instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.extract_metadata.html">pydpeet.extract_metadata</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_dva_ica.html">pydpeet.extract_ocv_dva_ica</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_iocv.html">pydpeet.extract_ocv_iocv</a></li>
 </ul>
@@ -430,6 +431,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.BatteryConfig.html">pydpeet.BatteryConfig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.DataOutputFiletype.html">pydpeet.DataOutputFiletype</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.DeviceConfig.html">pydpeet.DeviceConfig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.Metadata.html">pydpeet.Metadata</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.ReadConfig.html">pydpeet.ReadConfig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.SocMethod.html">pydpeet.SocMethod</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_autosummary/pydpeet.VisualizationConfig.html">pydpeet.VisualizationConfig</a></li>
@@ -613,10 +615,13 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_instructions.html#pydpeet.extract_instructions" title="pydpeet.extract_instructions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_instructions</span></code></a></p></td>
 <td><p>Generate PyBaMM instructions based on the given primitives dataframe and end condition map.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_dva_ica.html#pydpeet.extract_ocv_dva_ica" title="pydpeet.extract_ocv_dva_ica"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_ocv_dva_ica</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_metadata.html#pydpeet.extract_metadata" title="pydpeet.extract_metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_metadata</span></code></a></p></td>
+<td><p>Extract all metadata from an already converted PyDPEET DataFrame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_dva_ica.html#pydpeet.extract_ocv_dva_ica" title="pydpeet.extract_ocv_dva_ica"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_ocv_dva_ica</span></code></a></p></td>
 <td><p>Compute DVA and ICA curves from given data.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_iocv.html#pydpeet.extract_ocv_iocv" title="pydpeet.extract_ocv_iocv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_ocv_iocv</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.extract_ocv_iocv.html#pydpeet.extract_ocv_iocv" title="pydpeet.extract_ocv_iocv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.extract_ocv_iocv</span></code></a></p></td>
 <td><p>Compute iOCV blocks from given DataFrames.</p></td>
 </tr>
 </tbody>
@@ -652,40 +657,43 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.DeviceConfig.html#pydpeet.DeviceConfig" title="pydpeet.DeviceConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.DeviceConfig</span></code></a></p></td>
 <td><p>Device configurations used for segment detection and primitive annotation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.ReadConfig.html#pydpeet.ReadConfig" title="pydpeet.ReadConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.ReadConfig</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.Metadata.html#pydpeet.Metadata" title="pydpeet.Metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.Metadata</span></code></a></p></td>
+<td><p>Normalized metadata of a single battery test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.ReadConfig.html#pydpeet.ReadConfig" title="pydpeet.ReadConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.ReadConfig</span></code></a></p></td>
 <td><p>Links device specific reader, formatter and mapper via enums.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.SocMethod.html#pydpeet.SocMethod" title="pydpeet.SocMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.SocMethod</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.SocMethod.html#pydpeet.SocMethod" title="pydpeet.SocMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.SocMethod</span></code></a></p></td>
 <td><p>Enum representing different methods for computing State of Charge (SOC).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.VisualizationConfig.html#pydpeet.VisualizationConfig" title="pydpeet.VisualizationConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.VisualizationConfig</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.VisualizationConfig.html#pydpeet.VisualizationConfig" title="pydpeet.VisualizationConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.VisualizationConfig</span></code></a></p></td>
 <td><p>Container class providing predefined visualization configurations.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.battery_config_wrapper.html#pydpeet.battery_config_wrapper" title="pydpeet.battery_config_wrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.battery_config_wrapper</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.battery_config_wrapper.html#pydpeet.battery_config_wrapper" title="pydpeet.battery_config_wrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.battery_config_wrapper</span></code></a></p></td>
 <td><p>Factory function to create a BatteryConfig instance with non-standard parameters.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.calculate_minimum_definitive_differences.html#pydpeet.calculate_minimum_definitive_differences" title="pydpeet.calculate_minimum_definitive_differences"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.calculate_minimum_definitive_differences</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.calculate_minimum_definitive_differences.html#pydpeet.calculate_minimum_definitive_differences" title="pydpeet.calculate_minimum_definitive_differences"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.calculate_minimum_definitive_differences</span></code></a></p></td>
 <td><p>Calculate minimum definitive differences, that can't be described by noise.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.filter_df.html#pydpeet.filter_df" title="pydpeet.filter_df"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.filter_df</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.filter_df.html#pydpeet.filter_df" title="pydpeet.filter_df"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.filter_df</span></code></a></p></td>
 <td><p>Filter the segments and sequences DataFrames and create separate standard and non-standard DataFrames.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.load_custom_module.html#module-pydpeet.load_custom_module" title="pydpeet.load_custom_module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.load_custom_module</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.load_custom_module.html#module-pydpeet.load_custom_module" title="pydpeet.load_custom_module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.load_custom_module</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.merge_into_campaign.html#pydpeet.merge_into_campaign" title="pydpeet.merge_into_campaign"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.merge_into_campaign</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.merge_into_campaign.html#pydpeet.merge_into_campaign" title="pydpeet.merge_into_campaign"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.merge_into_campaign</span></code></a></p></td>
 <td><p>Execute a list of test series and return a list of merged DataFrames.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.return_or_print_blocks.html#pydpeet.return_or_print_blocks" title="pydpeet.return_or_print_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.return_or_print_blocks</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.return_or_print_blocks.html#pydpeet.return_or_print_blocks" title="pydpeet.return_or_print_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.return_or_print_blocks</span></code></a></p></td>
 <td><p>Split df_filtered into blocks based on unfiltered rows and return a list of blocks.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.set_logging_style.html#pydpeet.set_logging_style" title="pydpeet.set_logging_style"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.set_logging_style</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.set_logging_style.html#pydpeet.set_logging_style" title="pydpeet.set_logging_style"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.set_logging_style</span></code></a></p></td>
 <td><p>Sets up on import the logging configuration to use the specified level and a custom format.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.split_df_by_blocks.html#pydpeet.split_df_by_blocks" title="pydpeet.split_df_by_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.split_df_by_blocks</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.split_df_by_blocks.html#pydpeet.split_df_by_blocks" title="pydpeet.split_df_by_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.split_df_by_blocks</span></code></a></p></td>
 <td><p>Split df_filtered into multiple DataFrames per block.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../_autosummary/pydpeet.visualization_config_wrapper.html#pydpeet.visualization_config_wrapper" title="pydpeet.visualization_config_wrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.visualization_config_wrapper</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../_autosummary/pydpeet.visualization_config_wrapper.html#pydpeet.visualization_config_wrapper" title="pydpeet.visualization_config_wrapper"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pydpeet.visualization_config_wrapper</span></code></a></p></td>
 <td><p>Factory function to create a VisualizationConfig instance with non-standard parameters.</p></td>
 </tr>
 </tbody>

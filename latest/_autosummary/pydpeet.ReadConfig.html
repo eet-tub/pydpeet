@@ -59,7 +59,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="pydpeet.SocMethod" href="pydpeet.SocMethod.html" />
-    <link rel="prev" title="pydpeet.DeviceConfig" href="pydpeet.DeviceConfig.html" />
+    <link rel="prev" title="pydpeet.Metadata" href="pydpeet.Metadata.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -419,6 +419,7 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.extract_instructions.html">pydpeet.extract_instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pydpeet.extract_metadata.html">pydpeet.extract_metadata</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.extract_ocv_dva_ica.html">pydpeet.extract_ocv_dva_ica</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.extract_ocv_iocv.html">pydpeet.extract_ocv_iocv</a></li>
 </ul>
@@ -430,6 +431,7 @@
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.BatteryConfig.html">pydpeet.BatteryConfig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.DataOutputFiletype.html">pydpeet.DataOutputFiletype</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.DeviceConfig.html">pydpeet.DeviceConfig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pydpeet.Metadata.html">pydpeet.Metadata</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">pydpeet.ReadConfig</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.SocMethod.html">pydpeet.SocMethod</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pydpeet.VisualizationConfig.html">pydpeet.VisualizationConfig</a></li>
@@ -537,31 +539,34 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Safion_1_9" title="pydpeet.ReadConfig.Safion_1_9"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Safion_1_9</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Parstat_2_63_3" title="pydpeet.ReadConfig.Parstat_2_63_3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parstat_2_63_3</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Parstat_2_60_6_par" title="pydpeet.ReadConfig.Parstat_2_60_6_par"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parstat_2_60_6_par</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Neware_8_0_0_516" title="pydpeet.ReadConfig.Neware_8_0_0_516"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Neware_8_0_0_516</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Parstat_2_63_3" title="pydpeet.ReadConfig.Parstat_2_63_3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parstat_2_63_3</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Digatron_4_20_6_236" title="pydpeet.ReadConfig.Digatron_4_20_6_236"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Digatron_4_20_6_236</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Neware_8_0_0_516" title="pydpeet.ReadConfig.Neware_8_0_0_516"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Neware_8_0_0_516</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Digatron_EIS_4_20_6_236" title="pydpeet.ReadConfig.Digatron_EIS_4_20_6_236"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Digatron_EIS_4_20_6_236</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Digatron_4_20_6_236" title="pydpeet.ReadConfig.Digatron_4_20_6_236"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Digatron_4_20_6_236</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.BaSyTec_6_3_1_0" title="pydpeet.ReadConfig.BaSyTec_6_3_1_0"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaSyTec_6_3_1_0</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Digatron_EIS_4_20_6_236" title="pydpeet.ReadConfig.Digatron_EIS_4_20_6_236"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Digatron_EIS_4_20_6_236</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.BDF" title="pydpeet.ReadConfig.BDF"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BDF</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.BaSyTec_6_3_1_0" title="pydpeet.ReadConfig.BaSyTec_6_3_1_0"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BaSyTec_6_3_1_0</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Arbin_8_00_PV221201" title="pydpeet.ReadConfig.Arbin_8_00_PV221201"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Arbin_8_00_PV221201</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.BDF" title="pydpeet.ReadConfig.BDF"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BDF</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Arbin_4_23_PV090331" title="pydpeet.ReadConfig.Arbin_4_23_PV090331"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Arbin_4_23_PV090331</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Arbin_8_00_PV221201" title="pydpeet.ReadConfig.Arbin_8_00_PV221201"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Arbin_8_00_PV221201</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Custom" title="pydpeet.ReadConfig.Custom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Custom</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Arbin_4_23_PV090331" title="pydpeet.ReadConfig.Arbin_4_23_PV090331"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Arbin_4_23_PV090331</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pydpeet.ReadConfig.Custom" title="pydpeet.ReadConfig.Custom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Custom</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -598,48 +603,53 @@
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="pydpeet.ReadConfig.Parstat_2_60_6_par">
+<span class="sig-name descname"><span class="pre">Parstat_2_60_6_par</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Parstat_2_60_6_par" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Parstat_2_63_3">
-<span class="sig-name descname"><span class="pre">Parstat_2_63_3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Parstat_2_63_3" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Parstat_2_63_3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Parstat_2_63_3" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Neware_8_0_0_516">
-<span class="sig-name descname"><span class="pre">Neware_8_0_0_516</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Neware_8_0_0_516" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Neware_8_0_0_516</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Neware_8_0_0_516" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Digatron_4_20_6_236">
-<span class="sig-name descname"><span class="pre">Digatron_4_20_6_236</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Digatron_4_20_6_236" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Digatron_4_20_6_236</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Digatron_4_20_6_236" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Digatron_EIS_4_20_6_236">
-<span class="sig-name descname"><span class="pre">Digatron_EIS_4_20_6_236</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Digatron_EIS_4_20_6_236" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Digatron_EIS_4_20_6_236</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Digatron_EIS_4_20_6_236" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.BaSyTec_6_3_1_0">
-<span class="sig-name descname"><span class="pre">BaSyTec_6_3_1_0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11</span></span><a class="headerlink" href="#pydpeet.ReadConfig.BaSyTec_6_3_1_0" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">BaSyTec_6_3_1_0</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#pydpeet.ReadConfig.BaSyTec_6_3_1_0" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.BDF">
-<span class="sig-name descname"><span class="pre">BDF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></span><a class="headerlink" href="#pydpeet.ReadConfig.BDF" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">BDF</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#pydpeet.ReadConfig.BDF" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Arbin_8_00_PV221201">
-<span class="sig-name descname"><span class="pre">Arbin_8_00_PV221201</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">13</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Arbin_8_00_PV221201" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Arbin_8_00_PV221201</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Arbin_8_00_PV221201" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Arbin_4_23_PV090331">
-<span class="sig-name descname"><span class="pre">Arbin_4_23_PV090331</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Arbin_4_23_PV090331" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Arbin_4_23_PV090331</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Arbin_4_23_PV090331" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydpeet.ReadConfig.Custom">
-<span class="sig-name descname"><span class="pre">Custom</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Custom" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Custom</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#pydpeet.ReadConfig.Custom" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py class">
@@ -654,6 +664,13 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BdfFile</span></span><a class="reference internal" href="../_modules/pydpeet/io/configs/config.html#ReadConfig.BdfFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydpeet.ReadConfig.BdfFile" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>ReadConfigs for BDF files (.bdf/.parquet).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pydpeet.ReadConfig.ParFile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParFile</span></span><a class="reference internal" href="../_modules/pydpeet/io/configs/config.html#ReadConfig.ParFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pydpeet.ReadConfig.ParFile" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>ReadConfigs for VersaStudio PAR files (.par).</p>
 </dd></dl>
 
 <dl class="py class">
@@ -685,12 +702,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="pydpeet.DeviceConfig.html"
+       href="pydpeet.Metadata.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pydpeet.DeviceConfig</p>
+        <p class="prev-next-title">pydpeet.Metadata</p>
       </div>
     </a>
     <a class="right-next"
@@ -729,6 +746,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Zahner_new_2"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Zahner_new_2</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Zahner_new_3"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Zahner_new_3</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Safion_1_9"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Safion_1_9</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Parstat_2_60_6_par"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Parstat_2_60_6_par</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Parstat_2_63_3"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Parstat_2_63_3</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Neware_8_0_0_516"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Neware_8_0_0_516</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Digatron_4_20_6_236"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Digatron_4_20_6_236</span></code></a></li>
@@ -740,6 +758,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Custom"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Custom</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Excel"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Excel</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.BdfFile"><code class="docutils literal notranslate"><span class="pre">ReadConfig.BdfFile</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.ParFile"><code class="docutils literal notranslate"><span class="pre">ReadConfig.ParFile</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Csv"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Csv</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pydpeet.ReadConfig.Text"><code class="docutils literal notranslate"><span class="pre">ReadConfig.Text</span></code></a></li>
 </ul>

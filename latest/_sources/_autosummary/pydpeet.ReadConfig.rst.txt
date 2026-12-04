@@ -23,6 +23,7 @@
       ~ReadConfig.Zahner_new_2
       ~ReadConfig.Zahner_new_3
       ~ReadConfig.Safion_1_9
+      ~ReadConfig.Parstat_2_60_6_par
       ~ReadConfig.Parstat_2_63_3
       ~ReadConfig.Neware_8_0_0_516
       ~ReadConfig.Digatron_4_20_6_236

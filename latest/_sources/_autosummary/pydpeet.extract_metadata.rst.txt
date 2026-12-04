@@ -1,0 +1,6 @@
+﻿pydpeet.extract\_metadata
+=========================
+
+.. currentmodule:: pydpeet
+
+.. autofunction:: extract_metadata

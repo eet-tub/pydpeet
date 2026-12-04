@@ -486,7 +486,13 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.neware_8_0_0_516.mapper</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">neware_8_0_0_516_mapper</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.neware_8_0_0_516.reader</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">neware_8_0_0_516_reader</span>
 
-<span class="c1"># Parstat VersaStudio</span>
+<span class="c1"># Parstat VersaStudio .par files</span>
+<span class="c1"># v2.60.6.0, firmware version 2.60.6.0</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.parstat_2_60_6_par.formatter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">parstat_2_60_6_par_formatter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.parstat_2_60_6_par.mapper</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">parstat_2_60_6_par_mapper</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.parstat_2_60_6_par.reader</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">parstat_2_60_6_par_reader</span>
+
+<span class="c1"># Parstat VersaStudio text/CSV exports</span>
 <span class="c1"># v2.63.3, firmware version 2.63.1</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.parstat_2_63_3.formatter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">parstat_2_63_3_formatter</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pydpeet.io.device.parstat_2_63_3.mapper</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">parstat_2_63_3_mapper</span>
@@ -537,6 +543,7 @@
     <span class="n">Zahner_new_2</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .txt / .csv</span>
     <span class="n">Zahner_new_3</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .txt / .csv</span>
     <span class="n">Safion_1_9</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .txt</span>
+    <span class="n">Parstat_2_60_6_par</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .par</span>
     <span class="n">Parstat_2_63_3</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .txt / .csv</span>
     <span class="n">Neware_8_0_0_516</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .xls / .xlsx</span>
     <span class="n">Digatron_4_20_6_236</span> <span class="o">=</span> <span class="n">auto</span><span class="p">()</span>  <span class="c1"># .csv</span>
@@ -559,6 +566,13 @@
     <span class="nd">@nonmember</span>
     <span class="k">class</span><span class="w"> </span><span class="nc">BdfFile</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">_FiletypeIterable</span><span class="p">):</span>  <span class="c1"># not just BDF to fix naming collision</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;ReadConfigs for BDF files (.bdf/.parquet).&quot;&quot;&quot;</span></div>
+
+
+<div class="viewcode-block" id="ReadConfig.ParFile">
+<a class="viewcode-back" href="../../../../_autosummary/pydpeet.ReadConfig.html#pydpeet.ReadConfig.ParFile">[docs]</a>
+    <span class="nd">@nonmember</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">ParFile</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">_FiletypeIterable</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;ReadConfigs for VersaStudio PAR files (.par).&quot;&quot;&quot;</span></div>
 
 
 <div class="viewcode-block" id="ReadConfig.Csv">
@@ -590,6 +604,7 @@
             <span class="s2">&quot;digatron_4_20_6_236&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Digatron_4_20_6_236</span><span class="p">,</span>
             <span class="s2">&quot;digatron_eis_4_20_6_236&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Digatron_EIS_4_20_6_236</span><span class="p">,</span>
             <span class="s2">&quot;neware_8_0_0_516&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Neware_8_0_0_516</span><span class="p">,</span>
+            <span class="s2">&quot;parstat_2_60_6_par&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Parstat_2_60_6_par</span><span class="p">,</span>
             <span class="s2">&quot;parstat_2_63_3&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Parstat_2_63_3</span><span class="p">,</span>
             <span class="s2">&quot;safion_1_9&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Safion_1_9</span><span class="p">,</span>
             <span class="s2">&quot;zahner1&quot;</span><span class="p">:</span> <span class="bp">cls</span><span class="o">.</span><span class="n">Zahner_1</span><span class="p">,</span>
@@ -640,6 +655,7 @@
 <span class="n">_EXTENSION_GROUPS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">ReadConfig</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;.bdf&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">BdfFile</span><span class="p">,</span>
     <span class="s2">&quot;.parquet&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">BdfFile</span><span class="p">,</span>
+    <span class="s2">&quot;.par&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">ParFile</span><span class="p">,</span>
     <span class="s2">&quot;.xls&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Excel</span><span class="p">,</span>
     <span class="s2">&quot;.xlsx&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Excel</span><span class="p">,</span>
     <span class="s2">&quot;.csv&quot;</span><span class="p">:</span> <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Csv</span><span class="p">,</span>
@@ -653,6 +669,7 @@
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Neware_8_0_0_516</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">ReadConfig</span><span class="o">.</span><span class="n">BdfFile</span><span class="o">.</span><span class="n">_ALL</span> <span class="o">=</span> <span class="p">(</span><span class="n">ReadConfig</span><span class="o">.</span><span class="n">BDF</span><span class="p">,)</span>
+<span class="n">ReadConfig</span><span class="o">.</span><span class="n">ParFile</span><span class="o">.</span><span class="n">_ALL</span> <span class="o">=</span> <span class="p">(</span><span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_60_6_par</span><span class="p">,)</span>
 <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Csv</span><span class="o">.</span><span class="n">_ALL</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Digatron_4_20_6_236</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Digatron_EIS_4_20_6_236</span><span class="p">,</span>
@@ -693,6 +710,7 @@
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Zahner_new_3</span><span class="p">:</span> <span class="n">zahner_new_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
     <span class="c1"># Other readers</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Safion_1_9</span><span class="p">:</span> <span class="n">safion_1_9_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
+    <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_60_6_par</span><span class="p">:</span> <span class="n">parstat_2_60_6_par_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_63_3</span><span class="p">:</span> <span class="n">parstat_2_63_3_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Neware_8_0_0_516</span><span class="p">:</span> <span class="n">neware_8_0_0_516_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Digatron_4_20_6_236</span><span class="p">:</span> <span class="n">digatron_4_20_6_236_reader</span><span class="o">.</span><span class="n">_to_dataframe</span><span class="p">,</span>
@@ -713,6 +731,10 @@
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Zahner_new_3</span><span class="p">:</span> <span class="p">(</span><span class="n">zahner_new_mapper</span><span class="o">.</span><span class="n">_COLUMN_MAP_3</span><span class="p">,</span> <span class="n">zahner_new_mapper</span><span class="o">.</span><span class="n">_MISSING_REQUIRED_COLUMNS_3</span><span class="p">),</span>
     <span class="c1"># Other mappers</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Safion_1_9</span><span class="p">:</span> <span class="p">(</span><span class="n">safion_1_9_mapper</span><span class="o">.</span><span class="n">_COLUMN_MAP</span><span class="p">,</span> <span class="n">safion_1_9_mapper</span><span class="o">.</span><span class="n">_MISSING_REQUIRED_COLUMNS</span><span class="p">),</span>
+    <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_60_6_par</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">parstat_2_60_6_par_mapper</span><span class="o">.</span><span class="n">_COLUMN_MAP</span><span class="p">,</span>
+        <span class="n">parstat_2_60_6_par_mapper</span><span class="o">.</span><span class="n">_MISSING_REQUIRED_COLUMNS</span><span class="p">,</span>
+    <span class="p">),</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_63_3</span><span class="p">:</span> <span class="p">(</span><span class="n">parstat_2_63_3_mapper</span><span class="o">.</span><span class="n">_COLUMN_MAP</span><span class="p">,</span> <span class="n">parstat_2_63_3_mapper</span><span class="o">.</span><span class="n">_MISSING_REQUIRED_COLUMNS</span><span class="p">),</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Neware_8_0_0_516</span><span class="p">:</span> <span class="p">(</span>
         <span class="n">neware_8_0_0_516_mapper</span><span class="o">.</span><span class="n">_COLUMN_MAP</span><span class="p">,</span>
@@ -748,6 +770,7 @@
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Zahner_new_3</span><span class="p">:</span> <span class="n">zahner_new_formatter</span><span class="o">.</span><span class="n">_get_data_into_format_zahner_3</span><span class="p">,</span>
     <span class="c1"># Other formatters</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Safion_1_9</span><span class="p">:</span> <span class="n">safion_1_9_formatter</span><span class="o">.</span><span class="n">_get_data_into_format</span><span class="p">,</span>
+    <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_60_6_par</span><span class="p">:</span> <span class="n">parstat_2_60_6_par_formatter</span><span class="o">.</span><span class="n">_get_data_into_format</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Parstat_2_63_3</span><span class="p">:</span> <span class="n">parstat_2_63_3_formatter</span><span class="o">.</span><span class="n">_get_data_into_format</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Neware_8_0_0_516</span><span class="p">:</span> <span class="n">neware_8_0_0_516_formatter</span><span class="o">.</span><span class="n">_get_data_into_format</span><span class="p">,</span>
     <span class="n">ReadConfig</span><span class="o">.</span><span class="n">Digatron_4_20_6_236</span><span class="p">:</span> <span class="n">digatron_4_20_6_236_formatter</span><span class="o">.</span><span class="n">_get_data_into_format</span><span class="p">,</span>

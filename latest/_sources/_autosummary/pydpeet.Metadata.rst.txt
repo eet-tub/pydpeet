@@ -1,0 +1,38 @@
+﻿pydpeet.Metadata
+================
+
+.. currentmodule:: pydpeet
+
+.. autoclass:: Metadata
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Metadata.__init__
+      ~Metadata.dict_without_raw_files
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Metadata.cell_id
+      ~Metadata.channel
+      ~Metadata.config
+      ~Metadata.cycler
+      ~Metadata.end_time
+      ~Metadata.parquet_file
+      ~Metadata.schedule
+      ~Metadata.start_time
+      ~Metadata.name
+      ~Metadata.raw_files
+   
+   
