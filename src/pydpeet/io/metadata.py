@@ -148,7 +148,7 @@ def _extract_neware(raw_file_name: str, metadata_str: str) -> Metadata:
     )
 
 
-def _extract_ametek(raw_file_name: str, metadata_str: str) -> Metadata:
+def _extract_parstat(raw_file_name: str, metadata_str: str) -> Metadata:
     return _blank(raw_file_name)
 
 
@@ -163,7 +163,7 @@ def _extract_safion(raw_file_name: str, metadata_str: str) -> Metadata:
     )
 
 
-def _extract_par(raw_file_name: str, metadata_str: str) -> Metadata:
+def _extract_parstat_par(raw_file_name: str, metadata_str: str) -> Metadata:
     """Extract common ``Key=Value`` entries from VersaStudio PAR headers."""
     key_values: dict[str, str] = {}
     for line in metadata_str.splitlines():
@@ -197,9 +197,9 @@ _EXTRACTORS: dict[ReadConfig, _ExtractFn] = {
     ReadConfig.Digatron_4_20_6_236: _extract_digatron,
     ReadConfig.Digatron_EIS_4_20_6_236: _extract_digatron,
     ReadConfig.Neware_8_0_0_516: _extract_neware,
-    ReadConfig.Parstat_2_63_3: _extract_ametek,
+    ReadConfig.Parstat_2_60_6_par: _extract_parstat_par,
+    ReadConfig.Parstat_2_63_3: _extract_parstat,
     ReadConfig.Safion_1_9: _extract_safion,
-    ReadConfig.Par: _extract_par,
 }
 
 
