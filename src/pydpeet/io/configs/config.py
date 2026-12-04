@@ -4,6 +4,12 @@ from typing import Any
 
 from pandas import DataFrame
 
+# AMETEK VersaStudio / PARSTAT
+# ZPLOT2 ASCII EIS files (.z)
+import pydpeet.io.device.ametek_zplot2.formatter as ametek_zplot2_formatter
+import pydpeet.io.device.ametek_zplot2.mapper as ametek_zplot2_mapper
+import pydpeet.io.device.ametek_zplot2.reader as ametek_zplot2_reader
+
 # Arbin MITS Pro
 # v4.23 (090331), schedule version 3.03
 import pydpeet.io.device.arbin_4_23_PV090331.formatter as arbin_4_23_PV090331_formatter
@@ -88,6 +94,7 @@ class ReadConfig(Enum):
     Links device specific reader, formatter and mapper via enums.
     """
 
+    VersaStudio_ZPLOT2_2_60_6_0 = auto()  # .z
     Zahner_1 = auto()  # .txt / .csv
     Zahner_2 = auto()  # .txt / .csv
     Zahner_new_1 = auto()  # .txt / .csv
@@ -113,6 +120,10 @@ class ReadConfig(Enum):
         """ReadConfigs for BDF files (.bdf/.parquet)."""
 
     @nonmember
+    class ZFile(metaclass=_FiletypeIterable):
+        """ReadConfigs for AMETEK ZPLOT2 ASCII files (.z)."""
+
+    @nonmember
     class Csv(metaclass=_FiletypeIterable):
         """ReadConfigs for CSV files."""
 
@@ -128,6 +139,7 @@ class ReadConfig(Enum):
         key = value.strip().lower()
 
         aliases = {
+            "versastudio_zplot2_2_60_6_0": cls.VersaStudio_ZPLOT2_2_60_6_0,
             "arbin_4_23_pv090331": cls.Arbin_4_23_PV090331,
             "arbin_8_00_pv221201": cls.Arbin_8_00_PV221201,
             "basytec_6_3_1_0": cls.BaSyTec_6_3_1_0,
@@ -182,6 +194,7 @@ class ReadConfig(Enum):
 
 # filetype groupings for automatic selection
 _EXTENSION_GROUPS: dict[str, Iterable[ReadConfig]] = {
+    ".z": ReadConfig.ZFile,
     ".bdf": ReadConfig.BdfFile,
     ".parquet": ReadConfig.BdfFile,
     ".xls": ReadConfig.Excel,
@@ -197,6 +210,7 @@ ReadConfig.Excel._ALL = (
     ReadConfig.Neware_8_0_0_516,
 )
 ReadConfig.BdfFile._ALL = (ReadConfig.BDF,)
+ReadConfig.ZFile._ALL = (ReadConfig.VersaStudio_ZPLOT2_2_60_6_0,)
 ReadConfig.Csv._ALL = (
     ReadConfig.Digatron_4_20_6_236,
     ReadConfig.Digatron_EIS_4_20_6_236,
@@ -228,6 +242,8 @@ _STANDARD_COLUMNS = [
 ]
 
 _READER_CONFIGS: dict[ReadConfig, Callable[[str], DataFrame]] = {
+    # AMETEK ZPLOT2 reader
+    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: ametek_zplot2_reader._to_dataframe,
     # zahner readers
     ReadConfig.Zahner_1: zahner_reader._to_dataframe,
     ReadConfig.Zahner_2: zahner_reader._to_dataframe,
@@ -248,6 +264,11 @@ _READER_CONFIGS: dict[ReadConfig, Callable[[str], DataFrame]] = {
 }
 
 _MAPPER_CONFIGS: dict[ReadConfig, tuple[dict[str, str], list[str]]] = {
+    # AMETEK ZPLOT2 mapper
+    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: (
+        ametek_zplot2_mapper._COLUMN_MAP,
+        ametek_zplot2_mapper._MISSING_REQUIRED_COLUMNS,
+    ),
     # zahner mappers
     ReadConfig.Zahner_1: (zahner_mapper._COLUMN_MAP_1, zahner_mapper._MISSING_REQUIRED_COLUMNS_1),
     ReadConfig.Zahner_2: (zahner_mapper._COLUMN_MAP_2, zahner_mapper._MISSING_REQUIRED_COLUMNS_2),
@@ -283,6 +304,8 @@ _MAPPER_CONFIGS: dict[ReadConfig, tuple[dict[str, str], list[str]]] = {
 }
 
 _FORMATTER_CONFIGS: dict[ReadConfig, Callable[[DataFrame], DataFrame]] = {
+    # AMETEK ZPLOT2 formatter
+    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: ametek_zplot2_formatter._get_data_into_format,
     # zahner formatters
     ReadConfig.Zahner_1: zahner_formatter._get_data_into_format_zahner_1,
     ReadConfig.Zahner_2: zahner_formatter._get_data_into_format_zahner_2,
