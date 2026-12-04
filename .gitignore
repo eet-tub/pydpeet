@@ -8,3 +8,4 @@ _autogen/
 /paper/jats/*
 /paper/res/*
 /.venv/*
+/src/pydpeet/vebtan/_dev_utils/*
