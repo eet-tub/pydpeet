@@ -4,12 +4,6 @@ from typing import Any
 
 from pandas import DataFrame
 
-# AMETEK VersaStudio / PARSTAT
-# ZPLOT2 ASCII EIS files (.z)
-import pydpeet.io.device.ametek_zplot2.formatter as ametek_zplot2_formatter
-import pydpeet.io.device.ametek_zplot2.mapper as ametek_zplot2_mapper
-import pydpeet.io.device.ametek_zplot2.reader as ametek_zplot2_reader
-
 # Arbin MITS Pro
 # v4.23 (090331), schedule version 3.03
 import pydpeet.io.device.arbin_4_23_PV090331.formatter as arbin_4_23_PV090331_formatter
@@ -50,6 +44,12 @@ import pydpeet.io.device.digatron_eis_4_20_6_236.reader as digatron_eis_4_20_6_2
 import pydpeet.io.device.neware_8_0_0_516.formatter as neware_8_0_0_516_formatter
 import pydpeet.io.device.neware_8_0_0_516.mapper as neware_8_0_0_516_mapper
 import pydpeet.io.device.neware_8_0_0_516.reader as neware_8_0_0_516_reader
+
+# AMETEK VersaStudio / PARSTAT
+# ZPLOT2 ASCII EIS files (.z)
+import pydpeet.io.device.parstat_2_60_6_0_z.formatter as parstat_2_60_6_0_z_formatter
+import pydpeet.io.device.parstat_2_60_6_0_z.mapper as parstat_2_60_6_0_z_mapper
+import pydpeet.io.device.parstat_2_60_6_0_z.reader as parstat_2_60_6_0_z_reader
 
 # Parstat VersaStudio .par files
 # v2.60.6.0, firmware version 2.60.6.0
@@ -100,15 +100,15 @@ class ReadConfig(Enum):
     Links device specific reader, formatter and mapper via enums.
     """
 
-    VersaStudio_ZPLOT2_2_60_6_0 = auto()  # .z
     Zahner_1 = auto()  # .txt / .csv
     Zahner_2 = auto()  # .txt / .csv
     Zahner_new_1 = auto()  # .txt / .csv
     Zahner_new_2 = auto()  # .txt / .csv
     Zahner_new_3 = auto()  # .txt / .csv
     Safion_1_9 = auto()  # .txt
-    Parstat_2_60_6_par = auto()  # .par
     Parstat_2_63_3 = auto()  # .txt / .csv
+    Parstat_2_60_6_par = auto()  # .par
+    Parstat_2_60_6_0_z = auto()  # .z
     Neware_8_0_0_516 = auto()  # .xls / .xlsx
     Digatron_4_20_6_236 = auto()  # .csv
     Digatron_EIS_4_20_6_236 = auto()  # .csv
@@ -129,7 +129,7 @@ class ReadConfig(Enum):
     @nonmember
     class ZFile(metaclass=_FiletypeIterable):
         """ReadConfigs for AMETEK ZPLOT2 ASCII files (.z)."""
-        
+
     class ParFile(metaclass=_FiletypeIterable):
         """ReadConfigs for VersaStudio PAR files (.par)."""
 
@@ -149,7 +149,6 @@ class ReadConfig(Enum):
         key = value.strip().lower()
 
         aliases = {
-            "versastudio_zplot2_2_60_6_0": cls.VersaStudio_ZPLOT2_2_60_6_0,
             "arbin_4_23_pv090331": cls.Arbin_4_23_PV090331,
             "arbin_8_00_pv221201": cls.Arbin_8_00_PV221201,
             "basytec_6_3_1_0": cls.BaSyTec_6_3_1_0,
@@ -157,8 +156,9 @@ class ReadConfig(Enum):
             "digatron_4_20_6_236": cls.Digatron_4_20_6_236,
             "digatron_eis_4_20_6_236": cls.Digatron_EIS_4_20_6_236,
             "neware_8_0_0_516": cls.Neware_8_0_0_516,
-            "parstat_2_60_6_par": cls.Parstat_2_60_6_par,
             "parstat_2_63_3": cls.Parstat_2_63_3,
+            "parstat_2_60_6_par": cls.Parstat_2_60_6_par,
+            "parstat_2_60_6_0_z": cls.Parstat_2_60_6_0_z,
             "safion_1_9": cls.Safion_1_9,
             "zahner1": cls.Zahner_1,
             "zahner2": cls.Zahner_2,
@@ -222,7 +222,7 @@ ReadConfig.Excel._ALL = (
     ReadConfig.Neware_8_0_0_516,
 )
 ReadConfig.BdfFile._ALL = (ReadConfig.BDF,)
-ReadConfig.ZFile._ALL = (ReadConfig.VersaStudio_ZPLOT2_2_60_6_0,)
+ReadConfig.ZFile._ALL = (ReadConfig.Parstat_2_60_6_0_z,)
 ReadConfig.ParFile._ALL = (ReadConfig.Parstat_2_60_6_par,)
 ReadConfig.Csv._ALL = (
     ReadConfig.Digatron_4_20_6_236,
@@ -256,7 +256,6 @@ _STANDARD_COLUMNS = [
 
 _READER_CONFIGS: dict[ReadConfig, Callable[[str], DataFrame]] = {
     # AMETEK ZPLOT2 reader
-    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: ametek_zplot2_reader._to_dataframe,
     # zahner readers
     ReadConfig.Zahner_1: zahner_reader._to_dataframe,
     ReadConfig.Zahner_2: zahner_reader._to_dataframe,
@@ -266,8 +265,9 @@ _READER_CONFIGS: dict[ReadConfig, Callable[[str], DataFrame]] = {
     ReadConfig.Zahner_new_3: zahner_new_reader._to_dataframe,
     # Other readers
     ReadConfig.Safion_1_9: safion_1_9_reader._to_dataframe,
-    ReadConfig.Parstat_2_60_6_par: parstat_2_60_6_par_reader._to_dataframe,
     ReadConfig.Parstat_2_63_3: parstat_2_63_3_reader._to_dataframe,
+    ReadConfig.Parstat_2_60_6_par: parstat_2_60_6_par_reader._to_dataframe,
+    ReadConfig.Parstat_2_60_6_0_z: parstat_2_60_6_0_z_reader._to_dataframe,
     ReadConfig.Neware_8_0_0_516: neware_8_0_0_516_reader._to_dataframe,
     ReadConfig.Digatron_4_20_6_236: digatron_4_20_6_236_reader._to_dataframe,
     ReadConfig.Digatron_EIS_4_20_6_236: digatron_eis_4_20_6_236_reader._to_dataframe,
@@ -279,10 +279,6 @@ _READER_CONFIGS: dict[ReadConfig, Callable[[str], DataFrame]] = {
 
 _MAPPER_CONFIGS: dict[ReadConfig, tuple[dict[str, str], list[str]]] = {
     # AMETEK ZPLOT2 mapper
-    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: (
-        ametek_zplot2_mapper._COLUMN_MAP,
-        ametek_zplot2_mapper._MISSING_REQUIRED_COLUMNS,
-    ),
     # zahner mappers
     ReadConfig.Zahner_1: (zahner_mapper._COLUMN_MAP_1, zahner_mapper._MISSING_REQUIRED_COLUMNS_1),
     ReadConfig.Zahner_2: (zahner_mapper._COLUMN_MAP_2, zahner_mapper._MISSING_REQUIRED_COLUMNS_2),
@@ -292,11 +288,15 @@ _MAPPER_CONFIGS: dict[ReadConfig, tuple[dict[str, str], list[str]]] = {
     ReadConfig.Zahner_new_3: (zahner_new_mapper._COLUMN_MAP_3, zahner_new_mapper._MISSING_REQUIRED_COLUMNS_3),
     # Other mappers
     ReadConfig.Safion_1_9: (safion_1_9_mapper._COLUMN_MAP, safion_1_9_mapper._MISSING_REQUIRED_COLUMNS),
+    ReadConfig.Parstat_2_63_3: (parstat_2_63_3_mapper._COLUMN_MAP, parstat_2_63_3_mapper._MISSING_REQUIRED_COLUMNS),
     ReadConfig.Parstat_2_60_6_par: (
         parstat_2_60_6_par_mapper._COLUMN_MAP,
         parstat_2_60_6_par_mapper._MISSING_REQUIRED_COLUMNS,
     ),
-    ReadConfig.Parstat_2_63_3: (parstat_2_63_3_mapper._COLUMN_MAP, parstat_2_63_3_mapper._MISSING_REQUIRED_COLUMNS),
+    ReadConfig.Parstat_2_60_6_0_z: (
+        parstat_2_60_6_0_z_mapper._COLUMN_MAP,
+        parstat_2_60_6_0_z_mapper._MISSING_REQUIRED_COLUMNS,
+    ),
     ReadConfig.Neware_8_0_0_516: (
         neware_8_0_0_516_mapper._COLUMN_MAP,
         neware_8_0_0_516_mapper._MISSING_REQUIRED_COLUMNS,
@@ -323,7 +323,6 @@ _MAPPER_CONFIGS: dict[ReadConfig, tuple[dict[str, str], list[str]]] = {
 
 _FORMATTER_CONFIGS: dict[ReadConfig, Callable[[DataFrame], DataFrame]] = {
     # AMETEK ZPLOT2 formatter
-    ReadConfig.VersaStudio_ZPLOT2_2_60_6_0: ametek_zplot2_formatter._get_data_into_format,
     # zahner formatters
     ReadConfig.Zahner_1: zahner_formatter._get_data_into_format_zahner_1,
     ReadConfig.Zahner_2: zahner_formatter._get_data_into_format_zahner_2,
@@ -333,8 +332,9 @@ _FORMATTER_CONFIGS: dict[ReadConfig, Callable[[DataFrame], DataFrame]] = {
     ReadConfig.Zahner_new_3: zahner_new_formatter._get_data_into_format_zahner_3,
     # Other formatters
     ReadConfig.Safion_1_9: safion_1_9_formatter._get_data_into_format,
-    ReadConfig.Parstat_2_60_6_par: parstat_2_60_6_par_formatter._get_data_into_format,
     ReadConfig.Parstat_2_63_3: parstat_2_63_3_formatter._get_data_into_format,
+    ReadConfig.Parstat_2_60_6_par: parstat_2_60_6_par_formatter._get_data_into_format,
+    ReadConfig.Parstat_2_60_6_0_z: parstat_2_60_6_0_z_formatter._get_data_into_format,
     ReadConfig.Neware_8_0_0_516: neware_8_0_0_516_formatter._get_data_into_format,
     ReadConfig.Digatron_4_20_6_236: digatron_4_20_6_236_formatter._get_data_into_format,
     ReadConfig.Digatron_EIS_4_20_6_236: digatron_eis_4_20_6_236_formatter._get_data_into_format,
