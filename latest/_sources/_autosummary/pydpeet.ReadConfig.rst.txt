@@ -23,8 +23,9 @@
       ~ReadConfig.Zahner_new_2
       ~ReadConfig.Zahner_new_3
       ~ReadConfig.Safion_1_9
-      ~ReadConfig.Parstat_2_60_6_par
       ~ReadConfig.Parstat_2_63_3
+      ~ReadConfig.Parstat_2_60_6_par
+      ~ReadConfig.Parstat_2_60_6_0_z
       ~ReadConfig.Neware_8_0_0_516
       ~ReadConfig.Digatron_4_20_6_236
       ~ReadConfig.Digatron_EIS_4_20_6_236
@@ -33,5 +34,6 @@
       ~ReadConfig.Arbin_8_00_PV221201
       ~ReadConfig.Arbin_4_23_PV090331
       ~ReadConfig.Custom
+      ~ReadConfig.ParFile
    
    
