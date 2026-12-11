@@ -111,7 +111,7 @@ def extract_ocv_dva_ica(
     logging.info("Calling iOCV detection...")
     # Get every iocv as df
     dfs_per_block = extract_ocv_iocv(
-        min_pause_lenght=min_pause_lenght, min_loops=min_loops, visualize=False, df_primitives=df_primitives
+        min_pause_length=min_pause_lenght, min_loops=min_loops, visualize=False, df_primitives=df_primitives
     )
 
     # Compute SOC
