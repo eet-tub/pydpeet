@@ -279,10 +279,8 @@ def convert(
                 last_error = e
                 logging.warning("config %s failed for %s: %s", cfg, fp, e)
 
-    if not results:
-        if last_error is not None:
-            raise last_error
-        return results
+    if not results and last_error is not None:
+        raise last_error
 
     return results[0] if isinstance(input_path, str) and os.path.isfile(input_path) else results
 
