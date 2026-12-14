@@ -255,6 +255,7 @@ def convert(
             raise ValueError("Input path is invalid!")
 
     results = []
+    last_error: Exception | None = None
     for fp in all_files:
         suffix = Path(fp).suffix.lower()
         if suffix in _FILETYPE_BLACKLIST and not bypass_filetype_checks:
@@ -275,11 +276,13 @@ def convert(
                 results.append(result)
                 break
             except Exception as e:
+                last_error = e
                 logging.warning("config %s failed for %s: %s", cfg, fp, e)
 
     if not results:
-        logging.error("No config could successfully process any file")
-        raise ValueError("No files could be processed!")
+        if last_error is not None:
+            raise last_error
+        return results
 
     return results[0] if isinstance(input_path, str) and os.path.isfile(input_path) else results
 
