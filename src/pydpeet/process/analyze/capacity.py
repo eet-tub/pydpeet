@@ -35,7 +35,8 @@ def add_capacity(
     Parameters:
         df (pandas.DataFrame): Input DataFrame containing battery test data
         df_primitives (pandas.DataFrame): Input DataFrame containing primitive segments
-        neware_bool (bool, optional): If True, use Neware-specific filtering rules. Defaults to True.
+        neware_bool (bool, optional): Deprecated, has no effect. Kept for API compatibility and will be
+            removed in a future release. Capacity is always computed from CC_Discharge blocks.
         config (BatteryConfig, optional): Configuration object containing battery test parameters
         verbose (bool, optional): If True, print debug messages. Defaults to False.
 
@@ -104,26 +105,6 @@ def add_capacity(
         )
         st._log("computed segments and sequences")
 
-    if neware_bool:
-        # Step 3: Filter discharge blocks
-        rules = [
-            "CC_Discharge_after_CC_Charge",
-            "CC_Discharge_after_CCCV_Charge",
-            "CC_Discharge_after_CV_Charge",
-            "CC_Discharge_after_CCCV_Charge_with_Pause",
-            "CC_Discharge_after_CC_Charge_with_Pause",
-            "CC_Discharge_after_CV_Charge_with_Pause",
-        ]
-        with _StepTimer(verbose) as st:
-            dfs_per_block, df_filtered = filter_and_split_df_by_blocks(
-                df_segments_and_sequences=df_segments_and_sequences,
-                df_primitives=df_primitives,
-                rules=rules,
-                combine_op="or",
-                also_return_filtered_df=True,
-            )
-            st._log("filtered initial discharge blocks")
-
     rules = ["CC_Discharge"]
     with _StepTimer(verbose) as st:
         dfs_per_block, df_filtered = filter_and_split_df_by_blocks(
@@ -148,17 +129,15 @@ def add_capacity(
             continue
 
         block = block.copy()
-        time_diff = block["Test_Time[s]"].diff() / 3600
-        block["Capacity[Ah]"] = (block["Current[A]"] * time_diff).cumsum()
+        block["Capacity[Ah]"] = float("NaN")
 
         if len(block) > 0:
             time_seconds = block["Test_Time[s]"].values
             current = block["Current[A]"].values
             with _StepTimer(verbose) as st:
-                capacity_ah = integrate.cumulative_trapezoid(abs(current), time_seconds, initial=0) / 3600
-                st._log(f"computed cumulative capacity for block {i}")
-            block["Capacity[Ah]"] = float("NaN")
-            block.loc[block.index[-1], "Capacity[Ah]"] = capacity_ah[-1]
+                capacity_ah = integrate.trapezoid(np.abs(current), time_seconds) / 3600
+                st._log(f"computed capacity for block {i}")
+            block.loc[block.index[-1], "Capacity[Ah]"] = capacity_ah
 
         discharge_dfs.append(block)
 

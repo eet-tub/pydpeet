@@ -23,6 +23,7 @@ def add_soh(
 
     Parameters:
     df (pandas.DataFrame): Input DataFrame containing battery test data
+    neware_bool (bool, optional): Deprecated, has no effect. Only passed on to add_capacity for API compatibility.
     df_primitives (pandas.DataFrame, optional): DataFrame containing primitive battery test data
     config (BatteryConfig, optional): Configuration object containing battery test parameters
 
