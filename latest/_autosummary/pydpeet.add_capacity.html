@@ -517,11 +517,14 @@ are filtered from the data. Then, the blocks with a full discharge (from max to 
 are searched. For each of these blocks, the cumulative capacity is computed by
 integrating the absolute current over time.</p>
 <p>The resulting DataFrame has an additional ‘Capacity[Ah]’ column with datapoints in rows where the capacity was computed.</p>
-<dl class="simple">
+<dl>
 <dt>Parameters:</dt><dd><p>df (pandas.DataFrame): Input DataFrame containing battery test data
 df_primitives (pandas.DataFrame): Input DataFrame containing primitive segments
-neware_bool (bool, optional): If True, use Neware-specific filtering rules. Defaults to True.
-config (BatteryConfig, optional): Configuration object containing battery test parameters
+neware_bool (bool, optional): Deprecated, has no effect. Kept for API compatibility and will be</p>
+<blockquote>
+<div><p>removed in a future release. Capacity is always computed from CC_Discharge blocks.</p>
+</div></blockquote>
+<p>config (BatteryConfig, optional): Configuration object containing battery test parameters
 verbose (bool, optional): If True, print debug messages. Defaults to False.</p>
 </dd>
 <dt>Returns:</dt><dd><p>pandas.DataFrame: DataFrame with added ‘Capacity[Ah]’ column</p>

@@ -478,7 +478,8 @@
 <span class="sd">    Parameters:</span>
 <span class="sd">        df (pandas.DataFrame): Input DataFrame containing battery test data</span>
 <span class="sd">        df_primitives (pandas.DataFrame): Input DataFrame containing primitive segments</span>
-<span class="sd">        neware_bool (bool, optional): If True, use Neware-specific filtering rules. Defaults to True.</span>
+<span class="sd">        neware_bool (bool, optional): Deprecated, has no effect. Kept for API compatibility and will be</span>
+<span class="sd">            removed in a future release. Capacity is always computed from CC_Discharge blocks.</span>
 <span class="sd">        config (BatteryConfig, optional): Configuration object containing battery test parameters</span>
 <span class="sd">        verbose (bool, optional): If True, print debug messages. Defaults to False.</span>
 
@@ -547,26 +548,6 @@
         <span class="p">)</span>
         <span class="n">st</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="s2">&quot;computed segments and sequences&quot;</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">neware_bool</span><span class="p">:</span>
-        <span class="c1"># Step 3: Filter discharge blocks</span>
-        <span class="n">rules</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;CC_Discharge_after_CC_Charge&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CC_Discharge_after_CCCV_Charge&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CC_Discharge_after_CV_Charge&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CC_Discharge_after_CCCV_Charge_with_Pause&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CC_Discharge_after_CC_Charge_with_Pause&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;CC_Discharge_after_CV_Charge_with_Pause&quot;</span><span class="p">,</span>
-        <span class="p">]</span>
-        <span class="k">with</span> <span class="n">_StepTimer</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="k">as</span> <span class="n">st</span><span class="p">:</span>
-            <span class="n">dfs_per_block</span><span class="p">,</span> <span class="n">df_filtered</span> <span class="o">=</span> <span class="n">filter_and_split_df_by_blocks</span><span class="p">(</span>
-                <span class="n">df_segments_and_sequences</span><span class="o">=</span><span class="n">df_segments_and_sequences</span><span class="p">,</span>
-                <span class="n">df_primitives</span><span class="o">=</span><span class="n">df_primitives</span><span class="p">,</span>
-                <span class="n">rules</span><span class="o">=</span><span class="n">rules</span><span class="p">,</span>
-                <span class="n">combine_op</span><span class="o">=</span><span class="s2">&quot;or&quot;</span><span class="p">,</span>
-                <span class="n">also_return_filtered_df</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="p">)</span>
-            <span class="n">st</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="s2">&quot;filtered initial discharge blocks&quot;</span><span class="p">)</span>
-
     <span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;CC_Discharge&quot;</span><span class="p">]</span>
     <span class="k">with</span> <span class="n">_StepTimer</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="k">as</span> <span class="n">st</span><span class="p">:</span>
         <span class="n">dfs_per_block</span><span class="p">,</span> <span class="n">df_filtered</span> <span class="o">=</span> <span class="n">filter_and_split_df_by_blocks</span><span class="p">(</span>
@@ -591,17 +572,15 @@
             <span class="k">continue</span>
 
         <span class="n">block</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">time_diff</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Test_Time[s]&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3600</span>
-        <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Capacity[Ah]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s2">&quot;Current[A]&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">time_diff</span><span class="p">)</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+        <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Capacity[Ah]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;NaN&quot;</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">time_seconds</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Test_Time[s]&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
             <span class="n">current</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Current[A]&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
             <span class="k">with</span> <span class="n">_StepTimer</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="k">as</span> <span class="n">st</span><span class="p">:</span>
-                <span class="n">capacity_ah</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">cumulative_trapezoid</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">current</span><span class="p">),</span> <span class="n">time_seconds</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3600</span>
-                <span class="n">st</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;computed cumulative capacity for block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="n">block</span><span class="p">[</span><span class="s2">&quot;Capacity[Ah]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;NaN&quot;</span><span class="p">)</span>
-            <span class="n">block</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;Capacity[Ah]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">capacity_ah</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">capacity_ah</span> <span class="o">=</span> <span class="n">integrate</span><span class="o">.</span><span class="n">trapezoid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">current</span><span class="p">),</span> <span class="n">time_seconds</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3600</span>
+                <span class="n">st</span><span class="o">.</span><span class="n">_log</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;computed capacity for block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">block</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">block</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;Capacity[Ah]&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">capacity_ah</span>
 
         <span class="n">discharge_dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
 
